@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathematics - Straight Lines Test</title>
+<style>
+:root{--bg:#faf8f5;--card:#fff;--ink:#2b2620;--sub:#6b6358;--accent:#8a5a3f;--soft:#f1e4da;--line:#e7ded3;--green:#4a7c59}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,'Iowan Old Style',serif;background:var(--bg);color:var(--ink);line-height:1.55;padding:24px 16px 60px}
+.wrap{max-width:740px;margin:auto}
+header{border-bottom:2px solid var(--accent);padding-bottom:16px;margin-bottom:24px}
+header h1{font-size:1.5rem;margin:0 0 4px}
+header p{margin:0;color:var(--sub);font-size:.92rem}
+.badge{display:inline-block;background:var(--soft);color:var(--accent);font-size:.72rem;padding:3px 10px;border-radius:20px;margin-top:8px}
+.testmeta{display:flex;justify-content:space-between;background:var(--soft);padding:12px 16px;border-radius:8px;margin-bottom:20px;font-size:.9rem;color:var(--sub)}
+.timer{border:1px solid var(--accent);background:#fffefc;color:var(--accent);font-weight:bold;text-align:center;border-radius:8px;padding:10px;margin-bottom:20px;position:sticky;top:8px;z-index:2}
+.timer.low{color:#a52d2d;border-color:#a52d2d}
+.instructions{background:#fffefc;border:1px solid var(--line);border-left:3px solid var(--accent);padding:12px 16px;margin-bottom:20px;color:var(--sub);font-size:.9rem}
+.section-header{background:var(--accent);color:white;padding:12px 16px;border-radius:8px;margin:20px 0 12px;font-weight:bold;font-size:.95rem}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:16px}
+.qmeta{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.qnum{font-weight:bold;color:var(--accent);font-size:.95rem}
+.qtopic{font-size:.78rem;color:var(--sub);text-transform:uppercase;letter-spacing:.5px}
+.qtext{font-size:1.02rem;margin-bottom:12px}
+textarea{width:100%;min-height:76px;border:1px solid var(--line);border-radius:6px;padding:10px 12px;font:.95rem Georgia,serif;resize:vertical;background:#fffefc;color:var(--ink)}
+.proverow textarea{min-height:120px}
+.correct-answer{display:none;margin-top:14px;border-top:1px solid var(--green);padding-top:12px;color:#315a3a;font-size:.95rem}
+.correct-answer strong{color:var(--green)}
+.qcard.submitted .correct-answer{display:block}
+.footer-actions{position:sticky;bottom:0;background:linear-gradient(to top,var(--bg) 70%,transparent);padding:16px 0 4px;display:flex;gap:10px;justify-content:center}
+button{font:bold .95rem Georgia,serif;padding:12px 24px;border-radius:8px;cursor:pointer}
+#submitBtn{background:var(--accent);color:white;border:0}
+#resetBtn{background:transparent;color:var(--sub);border:1px solid var(--line)}
+#results{display:none;background:var(--soft);border:1px solid var(--accent);border-radius:10px;padding:20px;margin-top:20px;text-align:center}
+#results h2{margin-top:0;color:var(--accent)}
+@media(max-width:560px){.testmeta{align-items:flex-start;gap:8px;flex-direction:column}.qcard{padding:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Mathematics - Chapter 5: Straight Lines</h1>
+<p>Std. XI HSC &middot; Maharashtra State Board &middot; Science Stream</p>
+<span class="badge">All questions compulsory</span>
+</header>
+<div class="testmeta"><span><strong>Time:</strong> 45 minutes</span><span><strong>Total Marks:</strong> 25</span></div>
+<div class="timer" id="timer">Time remaining: 45:00</div>
+<div class="instructions"><strong>Instructions:</strong> All questions are compulsory. Figures in brackets on the right indicate marks. Show all working. Answers without working may not receive full marks. The correct answer is shown below each question after submission.</div>
+
+<form id="testForm">
+<div class="section-header">Section A - 1 Mark Each (5 &times; 1 = 5 Marks)</div>
+<div id="sectionA"></div>
+<div class="section-header">Section B - 2 Marks Each (5 &times; 2 = 10 Marks)</div>
+<div id="sectionB"></div>
+<div class="section-header">Section C - 3 Marks Each (2 &times; 3 = 6 Marks)</div>
+<div id="sectionC"></div>
+<div class="section-header">Section D - Triangle-based Problem (4 Marks)</div>
+<div id="sectionD"></div>
+<div class="footer-actions"><button type="button" id="submitBtn">Submit Test</button><button type="button" id="resetBtn">Clear</button></div>
+</form>
+<div id="results"><h2>Test Submitted</h2><div id="scoreDisplay"></div><p>Correct answers are displayed below every question.</p></div>
+</div>
+
+<script>
+const STORAGE_KEY='maths-std11-straight-lines-v1';
+const TEST_SECONDS=45*60;
+const START_TIME=Date.now();
+
+const sections={
+sectionA:[
+['1','Coordinate Geometry','Find the slope of the line joining the points (2, −3) and (6, 5).','Use m = (y₂ − y₁)⁄(x₂ − x₁) = (5 − (−3))⁄(6 − 2) = 2.'],
+['2','Line Equation','Write the equation of the line with slope 3 and y-intercept −4 in slope-intercept form.','y = 3x − 4.'],
+['3','Inclination','Find the inclination θ of the line whose slope is 1.','tan θ = 1, therefore θ = 45°.'],
+['4','Parallel and Perpendicular Lines','Are the lines 2x + 3y = 5 and 4x + 6y = 1 parallel, perpendicular, or neither? Give a reason.','The slopes are both −2⁄3, so the lines are parallel and distinct.'],
+['5','Intercepts','Find the x-intercept of the line 3x − 4y + 12 = 0.','Put y = 0: 3x + 12 = 0, so x = −4.']
+],
+sectionB:[
+['6','Point-Slope Form','Find the equation of the line passing through (−1, 4) with slope −2. Give your answer in the form ax + by + c = 0.','y − 4 = −2(x + 1), hence 2x + y − 2 = 0.'],
+['7','General Form','Find the equation of the line through (1, 2) and (5, −2) in general form.','m = −1 and y − 2 = −1(x − 1), hence x + y − 3 = 0.'],
+['8','Distance from a Point','Find the perpendicular distance of (3, −2) from the line 4x − 3y + 5 = 0.','d = |4(3) − 3(−2) + 5|⁄√(4² + (−3)²) = 23⁄5 units.'],
+['9','Angle between Lines','Find the acute angle between lines with slopes 2 and 3. Express your answer as tan⁻¹ of a value.','tan θ = |(2 − 3)⁄(1 + (2)(3))| = 1⁄7, so θ = tan⁻¹(1⁄7).'],
+['10','Perpendicular Lines','Find k for which 2x + ky − 3 = 0 and 3x − 6y + 1 = 0 are perpendicular.','Using a₁a₂ + b₁b₂ = 0: 2(3) + k(−6) = 0, so k = 1.']
+],
+sectionC:[
+['11','Perpendicular Bisector','Find the equation of the perpendicular bisector of segment AB, where A(1, 2) and B(5, 6).','Midpoint is (3, 4) and m_AB = 1, so the perpendicular slope is −1. Thus x + y − 7 = 0.'],
+['12','Parallel Lines','(a) Find the distance between 3x + 4y − 7 = 0 and 3x + 4y + 8 = 0.<br>(b) Find the equation of the line parallel to 3x + 4y − 7 = 0 through (2, 1).','(a) d = |−7 − 8|⁄√(3² + 4²) = 3 units.<br>(b) 3x + 4y + c = 0; substituting (2, 1) gives c = −10, hence 3x + 4y − 10 = 0.']
+],
+sectionD:[
+['13','Triangle','The vertices of a triangle are A(−1, 1), B(3, 1) and C(1, 5).<br>(a) Find the area.<br>(b) Find the centroid.<br>(c) Find the equation of the median from A to BC.','(a) Area = ½ × 4 × 4 = 8 square units.<br>(b) Centroid = ((−1 + 3 + 1)⁄3, (1 + 1 + 5)⁄3) = (1, 7⁄3).<br>(c) Midpoint of BC is (2, 3). Thus y − 1 = (2⁄3)(x + 1) and 2x − 3y + 5 = 0.']
+]};
+
+function makeCard(number,topic,text,answer,extraClass=''){
+const card=document.createElement('div');
+card.className='qcard '+extraClass;
+card.innerHTML=`<div class="qmeta"><span class="qnum">Q${number}</span><span class="qtopic">${topic}</span></div><div class="qtext">${text}</div><textarea data-qid="${number}" placeholder="Your answer..."></textarea><div class="correct-answer"><strong>Correct answer:</strong> ${answer}</div>`;
+return card;
+}
+
+for(const [area,items] of Object.entries(sections)){
+const host=document.getElementById(area);
+items.forEach(([number,topic,text,answer])=>host.appendChild(makeCard(number,topic,text,answer,number==='12'||number==='13'?'proverow':'')));
+}
+
+async function saveAnswers(){
+const data={};
+document.querySelectorAll('textarea[data-qid]').forEach(x=>data[x.dataset.qid]=x.value);
+try{
+if(window.storage&&window.storage.set) await window.storage.set(STORAGE_KEY,JSON.stringify(data));
+else localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+}catch(e){}
+return data;
+}
+
+async function loadSaved(){
+try{
+let raw='';
+if(window.storage&&window.storage.get){const r=await window.storage.get(STORAGE_KEY);raw=r&&r.value?r.value:'';}
+else raw=localStorage.getItem(STORAGE_KEY)||'';
+if(raw){const data=JSON.parse(raw);document.querySelectorAll('textarea[data-qid]').forEach(x=>{if(data[x.dataset.qid])x.value=data[x.dataset.qid];});}
+}catch(e){}
+}
+
+function updateTimer(){
+const elapsed=Math.floor((Date.now()-START_TIME)/1000);
+const left=Math.max(0,TEST_SECONDS-elapsed);
+const minutes=Math.floor(left/60),seconds=left%60;
+const timer=document.getElementById('timer');
+timer.textContent=`Time remaining: ${String(minutes).padStart(2,'0')}:${String(seconds).padStart(2,'0')}`;
+if(left<=300)timer.classList.add('low');
+if(left===0){clearInterval(timerHandle);submitTest(true);}
+}
+const timerHandle=setInterval(updateTimer,1000);
+updateTimer();
+
+async function submitTest(auto=false){
+const data=await saveAnswers();
+const answered=Object.values(data).filter(v=>typeof v==='string'&&v.trim()).length;
+const elapsed=Math.floor((Date.now()-START_TIME)/1000);
+document.querySelectorAll('.qcard').forEach(card=>card.classList.add('submitted'));
+document.getElementById('results').style.display='block';
+document.getElementById('scoreDisplay').textContent=`${answered} of 13 responses recorded · Submitted after ${Math.floor(elapsed/60)} minutes${auto?' (time expired)':''}`;
+document.getElementById('submitBtn').disabled=true;
+document.getElementById('results').scrollIntoView({behavior:'smooth'});
+}
+
+document.getElementById('submitBtn').addEventListener('click',()=>submitTest(false));
+document.getElementById('resetBtn').addEventListener('click',async()=>{
+document.querySelectorAll('textarea[data-qid]').forEach(x=>x.value='');
+document.querySelectorAll('.qcard').forEach(card=>card.classList.remove('submitted'));
+document.getElementById('results').style.display='none';
+document.getElementById('submitBtn').disabled=false;
+try{if(window.storage&&window.storage.delete)await window.storage.delete(STORAGE_KEY);else localStorage.removeItem(STORAGE_KEY);}catch(e){}
+});
+
+let saveTimer;
+document.querySelectorAll('textarea[data-qid]').forEach(x=>x.addEventListener('input',()=>{
+clearTimeout(saveTimer);saveTimer=setTimeout(saveAnswers,800);
+}));
+loadSaved();
+</script>
+</body>
+</html>
