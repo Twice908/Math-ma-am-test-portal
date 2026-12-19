@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>
+  if (localStorage.getItem('mm_auth') !== '1') {
+    window.location.replace('../../login.html');
+  }
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Math ma'am Academy — Scholarship Std 4 · Mathematics · Unit 2 Operations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/theme.css">
+<link rel="stylesheet" href="../../assets/css/test.css">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<style>body{font-family:'Inter','Noto Sans Devanagari',system-ui,sans-serif;}</style>
+</head>
+<body>
+<div class="sheet">
+
+  <header class="title-block">
+    <a class="back-link" href="../../index.html">&larr; Back to Home</a>
+    <p class="eyebrow">Std IV — Scholarship Examination</p>
+    <h1>Mathematics — Unit 2: Addition, Subtraction, Multiplication and Division</h1>
+    <p class="subtitle">Math Ma'am Academy · Where Every Subject Clicks · Questions 1–50</p>
+    <div class="meta-row">
+      <span>Questions: <b id="total-q-count">—</b></span>
+      <span>Marks each: <b>2</b></span>
+      <span>Total marks: <b>100</b></span>
+      <span>Type: <b>MCQ</b></span>
+      <span>Time limit: <b>75:00</b></span>
+    </div>
+  </header>
+
+    <div class="instructions">
+    <b>Instructions:</b> All <b>50 questions are compulsory</b> and each carries <b>2 marks</b>. Select the correct alternative from the four given options — only one alternative is correct for each question. Select one option per question by tapping its bubble. The timer started as soon as this page loaded. When you're ready, tap <b>Check My Score</b> at the bottom — correct answers turn green and any option you picked incorrectly turns red. The test auto-submits when the timer reaches zero.
+  </div>
+
+  <div id="timer-wrap">
+    <span id="timer-clock">60:00</span>
+  </div>
+
+  <div id="progress-wrap">
+    <div id="progress-bar-track"><div id="progress-bar-fill"></div></div>
+    <div id="progress-label">0 / 0 answered</div>
+  </div>
+
+  <main id="quiz-root"></main>
+
+  <div class="result-timestamps" id="result-timestamps"></div>
+  <div class="result-banner" id="result-banner"></div>
+
+  <footer class="action-bar">
+    <div id="score-readout">Not submitted yet</div>
+    <button id="submit-btn">Check My Score</button>
+  </footer>
+</div>
+
+<script>
+/* =====================================================================
+   QUESTION DATA — Std IV Scholarship · Mathematics · Unit 2: Operations
+   ===================================================================== */
+const QUESTIONS = [
+
+{section:{title:"Section A – Addition",note:"Operations in the context of scholarship-level arithmetic."}, q:"What is the sum of 48,675 and 27,896?", opts:["76,471", "76,571", "75,571", "77,571"], correct:1, explanation:"48,675 + 27,896 = 76,571."},
+{q:"Find the missing number.<br>27,845 + _____ = 63,210", opts:["35,365", "36,365", "35,465", "34,365"], correct:0, explanation:"63,210 − 27,845 = 35,365."},
+{q:"What is the sum of the greatest four-digit number and the smallest five-digit number?", opts:["19,999", "20,000", "19,990", "10,999"], correct:0, explanation:"Greatest 4-digit number = 9,999 and smallest 5-digit number = 10,000. Their sum is 19,999."},
+{q:"Find the sum of 7,865, 12,349 and 9,786.", opts:["29,900", "30,000", "30,100", "29,990"], correct:1, explanation:"7,865 + 12,349 = 20,214; then 20,214 + 9,786 = 30,000."},
+{q:"A school library has 12,485 Marathi books, 8,796 English books and 4,569 Hindi books. How many books are there altogether?", opts:["25,750", "26,850", "25,850", "24,850"], correct:2, explanation:"12,485 + 8,796 + 4,569 = 25,850 books."},
+{q:"What is the sum of the place values of both the digits 7 in the number 75,473?", opts:["7,070", "70,070", "70,700", "77,000"], correct:2, explanation:"In 75,473, the digits 7 have place values 70,000 and 70. Their sum is 70,070."},
+{q:"If 36,485 + 24,796 = 61,281, then what is 36,485 + 24,896?", opts:["61,291", "61,181", "61,381", "62,281"], correct:2, explanation:"24,896 is 100 more than 24,796, so the sum increases by 100: 61,281 + 100 = 61,381."},
+{q:"Find the sum of the smallest and the greatest four-digit numbers formed using the digits 2, 4, 6 and 8 without repetition.", opts:["11,110", "11,000", "10,110", "11,100"], correct:0, explanation:"Smallest number = 2,468 and greatest = 8,642. Their sum is 11,110."},
+{q:"Find the value of □.<br>4,□56 + 2,378 = 7,034", opts:["5", "6", "7", "8"], correct:1, explanation:"7,034 − 2,378 = 4,656, so the missing digit is 6."},
+{q:"A factory manufactured 18,750 toys in January. In February, it manufactured 2,450 more toys than in January. How many toys were manufactured in both months together?", opts:["39,950", "37,500", "21,200", "40,950"], correct:0, explanation:"February production = 18,750 + 2,450 = 21,200. Total = 18,750 + 21,200 = 39,950."},
+{q:"What is the sum of five consecutive natural numbers starting from 998?", opts:["4,990", "5,005", "5,000", "4,995"], correct:2, explanation:"The numbers are 998, 999, 1,000, 1,001 and 1,002. Their sum is 5,000."},
+{q:"Which of the following pairs has a sum of 50,000?", opts:["23,765 and 26,235", "24,675 and 25,425", "32,450 and 18,550", "19,875 and 30,225"], correct:0, explanation:"23,765 + 26,235 = 50,000."},
+{section:{title:"Section B – Subtraction",note:"Operations in the context of scholarship-level arithmetic."}, q:"Find the difference between 80,000 and 36,785.", opts:["43,215", "44,215", "43,315", "42,215"], correct:0, explanation:"80,000 − 36,785 = 43,215."},
+{q:"Find the missing number.<br>_____ − 18,765 = 24,890", opts:["42,655", "43,655", "43,555", "44,655"], correct:1, explanation:"24,890 + 18,765 = 43,655."},
+{q:"What is the difference between the greatest five-digit number and the smallest four-digit number?", opts:["99,000", "98,999", "89,999", "99,999"], correct:1, explanation:"99,999 − 1,000 = 98,999."},
+{q:"Subtract the sum of 12,450 and 8,750 from 50,000.", opts:["28,800", "29,800", "28,900", "21,200"], correct:0, explanation:"12,450 + 8,750 = 21,200. Then 50,000 − 21,200 = 28,800."},
+{q:"A shopkeeper had ₹75,000. He spent ₹28,675 on goods and ₹12,450 on transportation. How much money is left with him?", opts:["₹33,875", "₹34,875", "₹32,875", "₹33,975"], correct:0, explanation:"Total spent = ₹28,675 + ₹12,450 = ₹41,125. Money left = ₹75,000 − ₹41,125 = ₹33,875."},
+{q:"The difference between two numbers is 18,765. If the greater number is 45,320, find the smaller number.", opts:["26,655", "27,555", "26,555", "25,555"], correct:2, explanation:"Smaller number = 45,320 − 18,765 = 26,555."},
+{q:"What is the difference between the place value and face value of 8 in 58,463?", opts:["7,992", "8,008", "792", "7,920"], correct:0, explanation:"The face value is 8 and the place value is 8,000. Difference = 8,000 − 8 = 7,992."},
+{q:"Find the difference between the greatest and smallest four-digit numbers formed using 0, 3, 5 and 7 without repetition.", opts:["4,473", "4,573", "4,437", "4,347"], correct:0, explanation:"Greatest number = 7,530 and smallest = 3,057. Difference = 7,530 − 3,057 = 4,473."},
+{q:"If 65,430 − 28,765 = 36,665, then what is 65,430 − 28,665?", opts:["36,565", "36,765", "37,665", "36,675"], correct:1, explanation:"28,665 is 100 less than 28,765, so the result is 100 more: 36,665 + 100 = 36,765."},
+{q:"Find the missing digit.<br>8,□42 − 3,786 = 4,856", opts:["4", "5", "6", "7"], correct:2, explanation:"4,856 + 3,786 = 8,642, so the missing digit is 6."},
+{q:"A town has a population of 85,640. Out of these, 42,785 are men and 38,965 are women. The remaining are children. How many children are there?", opts:["3,890", "4,890", "3,990", "2,890"], correct:0, explanation:"Men and women = 42,785 + 38,965 = 81,750. Children = 85,640 − 81,750 = 3,890."},
+{q:"How much should be subtracted from the sum of 18,765 and 24,890 to obtain 30,000?", opts:["13,555", "13,655", "14,655", "12,655"], correct:1, explanation:"Sum = 18,765 + 24,890 = 43,655. Subtract 43,655 − 30,000 = 13,655."},
+{section:{title:"Section C – Multiplication",note:"Operations in the context of scholarship-level arithmetic."}, q:"Find the product of 486 and 27.", opts:["13,122", "13,212", "12,122", "13,022"], correct:0, explanation:"486 × 27 = 486 × (20 + 7) = 9,720 + 3,402 = 13,122."},
+{q:"What is the product of the greatest three-digit number and the smallest two-digit number?", opts:["9,900", "9,990", "9,999", "10,000"], correct:1, explanation:"999 × 10 = 9,990."},
+{q:"Find the missing number.<br>_____ × 25 = 2,500", opts:["10", "50", "100", "1,000"], correct:2, explanation:"2,500 ÷ 25 = 100."},
+{q:"A box contains 144 pencils. How many pencils are there in 36 such boxes?", opts:["5,184", "5,148", "4,184", "5,284"], correct:0, explanation:"144 × 36 = 144 × (30 + 6) = 4,320 + 864 = 5,184."},
+{q:"Find the value of 125 × 8 × 16.", opts:["1,600", "16,000", "12,800", "18,000"], correct:1, explanation:"125 × 8 = 1,000 and 1,000 × 16 = 16,000."},
+{q:"If 248 × 36 = 8,928, then what is 248 × 37?", opts:["9,176", "9,076", "8,680", "9,276"], correct:0, explanation:"248 × 37 = 248 × 36 + 248 = 8,928 + 248 = 9,176."},
+{q:"A worker earns ₹485 per day. How much will he earn in 28 days?", opts:["₹13,580", "₹13,480", "₹12,580", "₹14,580"], correct:0, explanation:"₹485 × 28 = ₹485 × (20 + 8) = ₹9,700 + ₹3,880 = ₹13,580."},
+{q:"Find the product of the place value and face value of 6 in the number 46,285.", opts:["3,600", "36,000", "6,006", "60,000"], correct:1, explanation:"Place value of 6 = 6,000 and face value = 6. Product = 6,000 × 6 = 36,000."},
+{q:"Which of the following has the greatest product?", opts:["125 × 24", "150 × 21", "175 × 18", "160 × 20"], correct:3, explanation:"The products are 3,000, 3,150, 3,150 and 3,200. 160 × 20 is greatest."},
+{q:"A school has 24 classrooms. Each classroom has 8 rows of benches, and 5 students sit in each row. How many students can sit in all the classrooms?", opts:["840", "960", "920", "1,080"], correct:1, explanation:"Students per classroom = 8 × 5 = 40. Total = 24 × 40 = 960."},
+{q:"Find the missing digit.<br>2□4 × 6 = 1,584", opts:["4", "5", "6", "7"], correct:2, explanation:"1,584 ÷ 6 = 264, so the missing digit is 6."},
+{q:"A farmer plants 125 trees in each row. If there are 48 rows and 375 trees dry up, how many trees remain?", opts:["5,625", "6,375", "5,725", "5,525"], correct:0, explanation:"Planted trees = 125 × 48 = 6,000. Remaining = 6,000 − 375 = 5,625."},
+{q:"What is the difference between the products of 345 × 18 and 345 × 12?", opts:["1,725", "2,070", "2,170", "2,415"], correct:1, explanation:"345 × (18 − 12) = 345 × 6 = 2,070."},
+{section:{title:"Section D – Division",note:"Operations in the context of scholarship-level arithmetic."}, q:"Find the quotient when 8,736 is divided by 24.", opts:["346", "364", "374", "354"], correct:1, explanation:"24 × 364 = 8,736, so the quotient is 364."},
+{q:"Find the remainder when 7,865 is divided by 12.", opts:["3", "5", "7", "9"], correct:1, explanation:"12 × 655 = 7,860. Therefore, remainder = 7,865 − 7,860 = 5."},
+{q:"The divisor is 28, the quotient is 145 and the remainder is 13. Find the dividend.", opts:["4,073", "4,060", "4,087", "4,173"], correct:0, explanation:"Dividend = (28 × 145) + 13 = 4,060 + 13 = 4,073."},
+{q:"A shopkeeper packs 5,760 biscuits equally into 48 packets. How many biscuits are there in each packet?", opts:["110", "115", "120", "125"], correct:2, explanation:"5,760 ÷ 48 = 120 biscuits per packet."},
+{q:"What is the greatest possible remainder when a number is divided by 35?", opts:["35", "36", "34", "33"], correct:2, explanation:"A remainder is always smaller than the divisor. Therefore, the greatest remainder for divisor 35 is 34."},
+{q:"Find the missing number.<br>9,600 ÷ _____ = 120", opts:["60", "70", "80", "90"], correct:2, explanation:"9,600 ÷ 120 = 80."},
+{q:"A school has 1,275 students. Each bus can carry 48 students. What is the minimum number of buses required to carry all the students?", opts:["25", "26", "27", "28"], correct:2, explanation:"1,275 ÷ 48 = 26 remainder 27, so 27 buses are needed to carry everyone."},
+{q:"What is the smallest number that must be added to 785 to make it exactly divisible by 12?", opts:["5", "7", "9", "11"], correct:1, explanation:"785 ÷ 12 gives remainder 5. The required addition is 12 − 5 = 7."},
+{q:"What is the smallest number that must be subtracted from 2,345 to make it exactly divisible by 16?", opts:["7", "9", "11", "13"], correct:1, explanation:"2,345 ÷ 16 gives remainder 9, so subtract 9."},
+{q:"When a number is divided by 18, the quotient is 125 and the remainder is 7. What will be the remainder if the same number is divided by 9?", opts:["0", "3", "7", "8"], correct:2, explanation:"The number is (18 × 125) + 7 = 2,257. 2,257 ÷ 9 gives remainder 7."},
+{q:"A merchant purchased 36 boxes containing 125 mangoes each. He distributed all the mangoes equally among 45 shops. How many mangoes did each shop receive?", opts:["90", "100", "110", "125"], correct:1, explanation:"Total mangoes = 36 × 125 = 4,500. Each shop receives 4,500 ÷ 45 = 100 mangoes."},
+{q:"A number is multiplied by 15 and the resulting product is divided by 5. If the final answer is 375, what is the original number?", opts:["75", "100", "125", "150"], correct:2, explanation:"The operation is x × 15 ÷ 5 = 3x. Therefore, 3x = 375 and x = 125."},
+{q:"A shopkeeper had 8,450 notebooks. He sold 2,450 notebooks and packed the remaining notebooks equally into 48 boxes. How many notebooks were packed in each box?", opts:["115", "120", "125", "135"], correct:2, explanation:"Remaining notebooks = 8,450 − 2,450 = 6,000. Per box = 6,000 ÷ 48 = 125."},
+];
+
+/* =====================================================================
+   TEST CONFIG
+   ===================================================================== */
+const TIME_LIMIT_SECONDS = 4500;   /* 75 minutes */
+const MARKS_PER_QUESTION  = 2;     /* each question carries 2 marks (50 x 2 = 100) */
+
+let startDate = new Date();
+let startPerf = null;
+let timerInterval = null;
+let submitted = false;
+
+/* =====================================================================
+   RENDER QUESTIONS
+   ===================================================================== */
+const root = document.getElementById('quiz-root');
+document.getElementById('total-q-count').textContent = QUESTIONS.length;
+
+let lastPassage = null;
+
+QUESTIONS.forEach((item, qi) => {
+  if(item.section){
+    const sec = document.createElement('div');
+    sec.className = 'section-divider';
+    sec.innerHTML = `<h2>${item.section.title}</h2><p>${item.section.note}</p>`;
+    root.appendChild(sec);
+    lastPassage = null;
+  }
+
+  const block = document.createElement('div');
+  block.className = 'question';
+  block.dataset.qi = qi;
+
+  const head = document.createElement('div');
+  head.className = 'q-head';
+  head.innerHTML = `<span class="q-num">Q${qi+1}.</span><span class="q-text">${item.q}</span>`;
+  block.appendChild(head);
+
+  /* A passage/table is printed once, above the first question that uses it. */
+  if(item.passage && item.passage !== lastPassage){
+    const p = document.createElement('div');
+    p.className = 'passage';
+    p.innerHTML = item.passage;
+    block.insertBefore(p, head);
+    lastPassage = item.passage;
+  } else if(!item.passage){
+    lastPassage = null;
+  }
+
+  if(item.diagram){
+    const d = document.createElement('div');
+    d.className = 'diagram';
+    d.innerHTML = item.diagram;
+    block.appendChild(d);
+  }
+
+  const optsWrap = document.createElement('div');
+  optsWrap.className = 'options';
+  const letters = ['A','B','C','D'];
+  item.opts.forEach((opt, oi) => {
+    const label = document.createElement('label');
+    label.className = 'opt';
+    label.dataset.oi = oi;
+    label.innerHTML = `
+      <input type="radio" name="q${qi}" value="${oi}">
+      <span class="bubble">${letters[oi]}</span>
+      <span class="opt-text">${opt}</span>
+    `;
+    optsWrap.appendChild(label);
+  });
+  block.appendChild(optsWrap);
+
+  const note = document.createElement('div');
+  note.className = 'answer-note';
+  note.id = `note-${qi}`;
+  block.appendChild(note);
+
+  root.appendChild(block);
+});
+
+/* =====================================================================
+   PROGRESS TRACKING
+   ===================================================================== */
+function updateProgress(){
+  const total = QUESTIONS.length;
+  const answered = new Set();
+  document.querySelectorAll('input[type=radio]:checked').forEach(inp => answered.add(inp.name));
+  const count = answered.size;
+  document.getElementById('progress-bar-fill').style.width = (count/total*100) + '%';
+  document.getElementById('progress-label').textContent = `${count} / ${total} answered`;
+}
+root.addEventListener('change', updateProgress);
+updateProgress();
+
+/* =====================================================================
+   TIMER — starts immediately on page load
+   ===================================================================== */
+function formatClock(totalSeconds){
+  const s = Math.max(0, Math.round(totalSeconds));
+  const m = Math.floor(s/60);
+  const sec = s%60;
+  return `${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
+}
+
+function startTimer(){
+  startPerf = performance.now();
+  const clockEl = document.getElementById('timer-clock');
+  timerInterval = setInterval(() => {
+    const elapsed = (performance.now() - startPerf) / 1000;
+    const remaining = TIME_LIMIT_SECONDS - elapsed;
+    clockEl.textContent = formatClock(remaining);
+    if(remaining <= 300){ clockEl.classList.add('low'); }
+    if(remaining <= 0){
+      clearInterval(timerInterval);
+      clockEl.textContent = '00:00';
+      if(!submitted){ handleSubmit(true); }
+    }
+  }, 250);
+}
+startTimer();
+
+/* =====================================================================
+   SCORING (no persistence — nothing is saved anywhere)
+   ===================================================================== */
+function handleSubmit(autoSubmitted){
+  if(submitted) return;
+  submitted = true;
+  clearInterval(timerInterval);
+
+  const endDate = new Date();
+  const durationSeconds = Math.round((endDate - startDate)/1000);
+
+  let score = 0;
+  QUESTIONS.forEach((item, qi) => {
+    const selected = document.querySelector(`input[name="q${qi}"]:checked`);
+    const selIdx = selected ? parseInt(selected.value,10) : null;
+    const optLabels = document.querySelectorAll(`.question[data-qi="${qi}"] .opt`);
+    optLabels.forEach(l => l.classList.remove('correct-answer','wrong-answer'));
+    optLabels[item.correct].classList.add('correct-answer');
+    if(selIdx !== null){
+      if(selIdx === item.correct){ score++; }
+      else{ optLabels[selIdx].classList.add('wrong-answer'); }
+    }
+    const note = document.getElementById(`note-${qi}`);
+    const statusText = selIdx === item.correct
+      ? '✓ Correct'
+      : (selIdx === null ? '— Not answered' : '✗ Correct answer highlighted in green');
+    note.innerHTML = `<b>${statusText}</b><br><span class="mini-explanation">${item.explanation}</span>`;
+    note.classList.add('show');
+  });
+
+  const total = QUESTIONS.length;
+  const pct = Math.round(score/total*100);
+  const marks = score * MARKS_PER_QUESTION;
+  const totalMarks = total * MARKS_PER_QUESTION;
+  document.getElementById('score-readout').innerHTML =
+    `Score: <b>${marks} / ${totalMarks}</b> marks &nbsp;·&nbsp; ${score} of ${total} correct (${pct}%)`;
+  document.getElementById('submit-btn').disabled = true;
+
+  const dateStr = startDate.toLocaleDateString();
+  const startTimeStr = startDate.toLocaleTimeString();
+  const endTimeStr = endDate.toLocaleTimeString();
+  const durMin = Math.floor(durationSeconds/60);
+  const durSec = durationSeconds%60;
+
+  const tsBox = document.getElementById('result-timestamps');
+  tsBox.innerHTML = `Date: <b>${dateStr}</b> &nbsp;·&nbsp; Start: <b>${startTimeStr}</b> &nbsp;·&nbsp; End: <b>${endTimeStr}</b> &nbsp;·&nbsp; Duration: <b>${durMin}m ${durSec}s</b>`;
+  tsBox.classList.add('show');
+
+  const banner = document.getElementById('result-banner');
+  banner.textContent = autoSubmitted
+    ? `Time's up — test auto-submitted. ${marks} out of ${totalMarks} marks. Scroll up to review the green/red highlights.`
+    : (pct >= 60
+        ? `Nice work — ${marks} out of ${totalMarks} marks. Scroll up to review any marked in red.`
+        : `${marks} out of ${totalMarks} marks. Scroll through to review the green highlights — worth another pass.`);
+  banner.classList.add('show');
+  banner.scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+document.getElementById('submit-btn').addEventListener('click', () => handleSubmit(false));
+</script>
+</body>
+</html>

@@ -199,6 +199,7 @@ input[type="radio"]:checked ~ .opt-text{color:var(--ink);font-weight:600;}
 }
 .answer-note.show{display:block;}
 .answer-note.miss{color:var(--danger);}
+.mini-explanation{display:block;margin-top:4px;font-weight:500;color:var(--text);}
 
 /* Section-wise breakdown table shown after submitting */
 .breakdown{
