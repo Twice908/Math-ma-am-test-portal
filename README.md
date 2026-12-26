@@ -66,6 +66,20 @@ shared sheets and write no CSS:
 4. Add a `.test-card` for it in `index.html` under the matching
    `.exam-subsection[data-sub="..."]`.
 
+### Classifying Std XI and XII tests
+
+Add each card once, under its board and class, inside the appropriate
+`.stream-panel[data-stream]` and `.subject-section[data-subject] > .test-grid`.
+The **All** view reads the same subject sections, so it needs no duplicate cards.
+
+For a subject’s first test, add a `.subject-section` with a `.subject-heading`
+and a `.test-grid`. Match its `data-subject` value to the subject button’s
+`data-subject-filter` in that stream. Add a subject button if one is missing.
+
+For new Maharashtra Std XI PCMB chapter papers, use 25 marks as the default
+and up to 30 marks when the chapter needs more space. Cover distinct strands
+of the chapter with a mix of recall, application, and written work.
+
 ### Scoring conventions the test engine supports
 
 | Feature | Set via | Used by |

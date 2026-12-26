@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  if (localStorage.getItem('mm_auth') !== '1') {
+    window.location.replace('../../login.html');
+  }
+</script>
+<title>Std XI Mathematics and Statistics | Permutations and Combination</title>
+<link rel="stylesheet" href="../../assets/css/theme.css">
+<link rel="stylesheet" href="../../assets/css/test.css">
+<link rel="stylesheet" href="../../assets/css/board-paper.css">
+</head>
+<body>
+<div class="sheet board-paper">
+  <header class="title-block">
+    <a class="back-link" href="../../index.html">← Back to Home</a>
+    <p class="eyebrow">Maharashtra State Board · Std XI Mathematics and Statistics</p>
+    <h1 id="paper-title" tabindex="-1">Permutations and Combination</h1>
+    <p class="subtitle">Part 2 · Chapter 3</p>
+    <div class="meta-row">
+      <span>Time allowed <b>60 minutes</b></span>
+      <span>Maximum marks <b>25</b></span>
+    </div>
+  </header>
+  <div class="instructions">
+    <p>Answer on a separate sheet. Attempt all questions. Show your working where relevant.</p>
+    <p class="paper-review-instructions">Select <b>Submit Test</b> when you finish. The marking scheme opens after you submit and at least 40 minutes have passed since you opened the test.</p>
+    <button id="print-paper" type="button">Print Question Paper</button>
+  </div>
+  <main>
+    <section class="paper-scheme" id="paper-marking-scheme" aria-labelledby="paper-scheme-title" hidden>
+      <h2 id="paper-scheme-title" tabindex="-1">Marking Scheme</h2>
+      <div id="paper-scheme-content"></div>
+      <button type="button" id="restart-paper">Start New Attempt</button>
+    </section>
+    <div class="section-divider"><h2>Section A · Objective and very short answers [3 marks]</h2></div>
+    <article class="question">
+      <div class="q-head">
+        <span class="q-num">1.</span>
+        <div class="q-text">In which task does order matter?</div>
+        <span class="paper-marks">[1]</span>
+      </div>
+      <ol class="paper-options" type="A">
+        <li>Choosing three identical white balls</li>
+        <li>Awarding gold, silver and bronze medals to three athletes</li>
+        <li>Choosing three book titles for a reading list</li>
+        <li>Selecting three members for a committee with no roles</li>
+      </ol>
+    </article>
+    <article class="question">
+      <div class="q-head">
+        <span class="q-num">2.</span>
+        <div class="q-text">What is ⁸C₂?</div>
+        <span class="paper-marks">[1]</span>
+      </div>
+      <ol class="paper-options" type="A">
+        <li>16</li>
+        <li>64</li>
+        <li>56</li>
+        <li>28</li>
+      </ol>
+    </article>
+    <article class="question">
+      <div class="q-head">
+        <span class="q-num">3.</span>
+        <div class="q-text">What is 0 factorial?</div>
+        <span class="paper-marks">[1]</span>
+      </div>
+    </article>
+    <div class="section-divider"><h2>Section B · Short answers [12 marks]</h2></div>
+    <article class="question">
+      <div class="q-head">
+        <span class="q-num">4.</span>
+        <div class="q-text">How many distinct arrangements are possible for the letters in LEVEL?</div>
+        <span class="paper-marks">[2]</span>
+      </div>
+    </article>
+    <article class="question">
+      <div class="q-head">
+        <span class="q-num">5.</span>
+        <div class="q-text">How many four-digit numbers can be made from 0, 1, 2, 3, 4 without repetition?</div>
+        <span class="paper-marks">[2]</span>
+      </div>
+    </article>
+    <article class="question">
+      <div class="q-head">
+        <span class="q-num">6.</span>
+        <div class="q-text">Determine the number of three-member committees from 5 students in group A and 4 in group B that contain exactly two from A.</div>
+        <span class="paper-marks">[2]</span>
+      </div>
+    </article>
+    <article class="question">
+      <div class="q-head">
+        <span class="q-num">7.</span>
+        <div class="q-text">Six different books stand in a row. How many arrangements keep two specified books adjacent?</div>
+        <span class="paper-marks">[2]</span>
+      </div>
+    </article>
+    <article class="question">
+      <div class="q-head">
+        <span class="q-num">8.</span>
+        <div class="q-text">Find the number of ways to choose 3 people from 7, then find the number if one of those selected is assigned as chair.</div>
+        <span class="paper-marks">[2]</span>
+      </div>
+    </article>
+    <article class="question">
+      <div class="q-head">
+        <span class="q-num">9.</span>
+        <div class="q-text">How many distinct arrangements are there of the letters in MAMMA? How many begin with M?</div>
+        <span class="paper-marks">[2]</span>
+      </div>
+    </article>
+    <div class="section-divider"><h2>Section C · Explanation and application [6 marks]</h2></div>
+    <article class="question">
+      <div class="q-head">
+        <span class="q-num">10.</span>
+        <div class="q-text">Count the three-digit even numbers formed from 0,1,2,3,4 without repetition. Treat ending in 0 separately.</div>
+        <span class="paper-marks">[3]</span>
+      </div>
+    </article>
+    <article class="question">
+      <div class="q-head">
+        <span class="q-num">11.</span>
+        <div class="q-text">From 6 boys and 5 girls, count the four-person teams with exactly two girls, no girls, and at least one girl.</div>
+        <span class="paper-marks">[3]</span>
+      </div>
+    </article>
+    <div class="section-divider"><h2>Section D · Extended response [4 marks]</h2></div>
+    <article class="question">
+      <div class="q-head">
+        <span class="q-num">12.</span>
+        <div class="q-text">Seven distinct books are arranged on a shelf. For two specified books A and B, count all arrangements, those with A and B adjacent, and those with them apart. State why adjacency requires an extra factor of 2.</div>
+        <span class="paper-marks">[4]</span>
+      </div>
+    </article>
+  </main>
+  <footer class="action-bar">
+    <div id="score-readout">
+      <span id="paper-status" role="status">Earliest review in</span>
+      <b id="paper-countdown" data-review-minutes="40">40:00</b>
+    </div>
+    <button type="button" id="submit-btn" disabled>Submit Test</button>
+  </footer>
+  <template id="paper-scheme-template">
+    <ol>
+      <li>B. Awarding gold, silver and bronze medals to three athletes. Medals distinguish first, second and third places.</li>
+      <li>D. 28. Eight times seven divided by two gives 28.</li>
+      <li>1 [1].</li>
+      <li>There are 5 positions with two Ls and two Es [1]. 5!/(2!2!) = 30 [1].</li>
+      <li>The first digit has four choices because it cannot be zero [1]. The other positions have 4, 3 and 2 choices, giving 96 [1].</li>
+      <li>Choose two from A and one from B [1]. ⁵C₂ × ⁴C₁ = 10 × 4 = 40 [1].</li>
+      <li>Treat the two specified books as a block, giving 5! arrangements [1]. Their internal order gives 2 choices, so 240 [1].</li>
+      <li>⁷C₃=35 [1]. 35×3=105 with a chair [1].</li>
+      <li>Total 5!/(3!2!)=10 [1]. Starting M leaves two M and two A, giving 4!/(2!2!)=6 [1].</li>
+      <li>Ending in 0 gives 4×3=12 [1]. Ending in 2 or 4 gives 2×3×3=18 [1]. Total 30 [1].</li>
+      <li>Exactly two: ⁵C₂·⁶C₂=150 [1]. No girls: ⁶C₄=15 [1]. At least one: ¹¹C₄−15=315 [1].</li>
+      <li>All 7!=5040 [1]. Adjacent 2·6!=1440 [1]. Apart 3600 [1]. The adjacent pair may be AB or BA [1].</li>
+    </ol>
+  </template>
+</div>
+<script src="../../assets/js/board-paper.js" defer></script>
+</body>
+</html>

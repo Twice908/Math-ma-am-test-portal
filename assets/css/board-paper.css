@@ -1,0 +1,126 @@
+.board-paper .instructions p {
+  margin: 0 0 10px;
+}
+
+#print-paper,
+#restart-paper {
+  padding: 6px 12px;
+  border: 1px solid var(--brand-purple);
+  border-radius: var(--radius-md);
+  color: var(--ink);
+  background: var(--surface);
+  font: inherit;
+  cursor: pointer;
+}
+
+.paper-group {
+  margin: 22px 0 4px;
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+.board-paper .question {
+  padding: 14px 0;
+}
+
+.board-paper .q-head {
+  margin-bottom: 0;
+}
+
+.board-paper .q-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.paper-marks {
+  color: var(--ink-soft);
+  font-size: .875rem;
+  white-space: nowrap;
+}
+
+.paper-options {
+  margin: 6px 0 0 46px;
+  padding-left: 20px;
+}
+
+.paper-directions {
+  margin-top: 14px;
+}
+
+.paper-directions .paper-options {
+  margin-left: 0;
+}
+
+.board-paper .q-text ol {
+  padding-left: 23px;
+  margin: 6px 0;
+}
+
+.board-paper .q-text li + li {
+  margin-top: 4px;
+}
+
+.choice {
+  margin: 6px 0;
+  text-align: center;
+  font-weight: 700;
+}
+
+.paper-scheme {
+  margin-top: 28px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.paper-scheme h2 {
+  font-size: 1.125rem;
+}
+
+.paper-scheme p {
+  margin: 12px 0;
+}
+
+.paper-scheme ol {
+  padding-left: 24px;
+}
+
+.paper-scheme li {
+  margin: 8px 0;
+}
+
+@media print {
+  @page { margin: 14mm; }
+
+  body, .board-paper, .board-paper header.title-block,
+  .board-paper .meta-row span, .board-paper .eyebrow,
+  .board-paper .instructions, .board-paper .section-divider, .board-paper .passage {
+    color: #000;
+    background: #fff;
+    box-shadow: none;
+  }
+
+  .board-paper .subtitle, .board-paper .meta-row span b,
+  .board-paper .q-num, .board-paper .q-text, .paper-marks, .paper-group {
+    color: #000;
+  }
+
+  .board-paper main, .board-paper header.title-block, .board-paper .instructions {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .board-paper .back-link, #print-paper, .paper-scheme, .board-paper .action-bar,
+  .paper-review-instructions,
+  .board-paper header.title-block::before, .board-paper header.title-block::after {
+    display: none;
+  }
+
+  .board-paper .question, .paper-directions {
+    break-inside: avoid;
+  }
+
+  .paper-group {
+    break-after: avoid;
+  }
+}

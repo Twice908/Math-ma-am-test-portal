@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>
+  if (localStorage.getItem('mm_auth') !== '1') {
+    window.location.replace('../../login.html');
+  }
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Math ma'am Academy — Scholarship Std 4 · English · Unit 1 Vocabulary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/theme.css">
+<link rel="stylesheet" href="../../assets/css/test.css">
+</head>
+<body>
+<div class="sheet">
+
+  <header class="title-block">
+    <a class="back-link" href="../../index.html">&larr; Back to Home</a>
+    <p class="eyebrow">Std IV — Scholarship Examination</p>
+    <h1>English — Unit 1 Vocabulary</h1>
+    <p class="subtitle">Math Ma'am Academy · Lessons 1–4</p>
+    <div class="meta-row">
+      <span>Questions: <b id="total-q-count">—</b></span>
+      <span>Marks each: <b>2</b></span>
+      <span>Total marks: <b id="total-marks">—</b></span>
+      <span>Type: <b>MCQ</b></span>
+      <span>Time limit: <b>120:00</b></span>
+    </div>
+  </header>
+
+  <div class="instructions">
+    Choose one answer for each question. Each correct answer earns <b>2 marks</b>. Select <b>Check My Score</b> to submit and review the answers. The test submits automatically when time runs out.
+  </div>
+
+  <div id="timer-wrap">
+    <span id="timer-clock">120:00</span>
+  </div>
+
+  <div id="progress-wrap">
+    <div id="progress-bar-track"><div id="progress-bar-fill"></div></div>
+    <div id="progress-label">0 / 0 answered</div>
+  </div>
+
+  <main id="quiz-root"></main>
+
+  <div class="result-timestamps" id="result-timestamps"></div>
+  <div class="result-banner" id="result-banner"></div>
+
+  <footer class="action-bar">
+    <div id="score-readout">Not submitted yet</div>
+    <button id="submit-btn">Check My Score</button>
+  </footer>
+</div>
+
+<script>
+/* =====================================================================
+   QUESTION DATA — Std IV Scholarship · English · Unit 1 Vocabulary (Navneet, pp. 11–21)
+   ===================================================================== */
+const QUESTIONS = [
+  {"section": "Word Formation", "q": "Pick out the correct suffix for the following words :<br>hope", "opts": ["ive", "ful", "ship", "ary"], "correct": 1},
+  {"q": "Pick out the correct suffix for the following words :<br>marsh", "opts": ["ship", "ence", "y", "hood"], "correct": 2},
+  {"q": "Pick out the correct suffix for the following words :<br>coward", "opts": ["ness", "able", "ment", "ly"], "correct": 3},
+  {"q": "Pick out the correct suffix for the following words :<br>accept", "opts": ["ness", "ish", "ive", "ance"], "correct": 3},
+  {"q": "Pick out the correct suffix for the following words :<br>fluent", "opts": ["ance", "able", "ing", "ly"], "correct": 3},
+  {"q": "Pick out the correct suffix for the following words :<br>innocent", "opts": ["ous", "ish", "ence", "able"], "correct": 2},
+  {"q": "Pick out the correct suffix for the following words :<br>occasion", "opts": ["al", "ment", "ish", "ance"], "correct": 0},
+  {"q": "Pick out the correct suffix for the following words :<br>maintain", "opts": ["ance", "ence", "ment", "ary"], "correct": 0},
+  {"q": "Pick out the correct suffix for the following words :<br>pink", "opts": ["tion", "ish", "al", "ment"], "correct": 1},
+  {"q": "Pick out the correct suffix for the following words :<br>ridicule", "opts": ["ish", "ous", "ive", "ary"], "correct": 1},
+  {"q": "Pick out the correct suffix for the following words :<br>manage", "opts": ["less", "able", "cy", "ness"], "correct": 1},
+  {"q": "Pick out the correct suffix for the following words :<br>important", "opts": ["ance", "ing", "ful", "ish"], "correct": 0},
+  {"q": "Pick out the correct suffix for the following words :<br>ethics", "opts": ["ship", "ary", "al", "sion"], "correct": 2},
+  {"q": "Pick out the correct suffix for the following words :<br>simple", "opts": ["ed", "ing", "ful", "fy"], "correct": 3},
+  {"q": "Pick out the suffixes for the words given in the brackets to make sensible sentences :<br>It was a (danger) ………… adventure for Benson to undertake.", "opts": ["less", "ous", "ness", "ful"], "correct": 1},
+  {"q": "Pick out the suffixes for the words given in the brackets to make sensible sentences :<br>Things regained (normal) ………… only after the epidemic was over.", "opts": ["ly", "ed", "cy", "ary"], "correct": 2},
+  {"q": "Pick out the suffixes for the words given in the brackets to make sensible sentences :<br>The dog showed utmost (patient) ………… while dealing with the child.", "opts": ["y", "ish", "ly", "ce"], "correct": 3},
+  {"q": "Pick out the suffixes for the words given in the brackets to make sensible sentences :<br>Isn’t this the only (except) ………… to the rule?", "opts": ["tion", "sion", "ed", "ing"], "correct": 0},
+  {"q": "Pick out the suffixes for the words given in the brackets to make sensible sentences :<br>Ali knew the (important) ………… of the exam.", "opts": ["ance", "ence", "ly", "hood"], "correct": 0},
+  {"q": "Pick out the suffixes for the words given in the brackets to make sensible sentences :<br>It was a (friend) ………… meeting without any tensions.", "opts": ["cy", "ing", "y", "ly"], "correct": 3},
+  {"q": "Pick out the suffixes for the words given in the brackets to make sensible sentences :<br>The old office near the station was very (dust) ………….", "opts": ["able", "ed", "y", "ing"], "correct": 2},
+  {"q": "Pick out the suffixes for the words given in the brackets to make sensible sentences :<br>The weather bureau said that there will be (occasion) ………… showers tomorrow.", "opts": ["ary", "ing", "less", "al"], "correct": 3},
+  {"q": "Pick out the suffixes for the words given in the brackets to make sensible sentences :<br>Raina was advised to take up a (vocation) ………… course.", "opts": ["al", "ish", "y", "ful"], "correct": 0},
+  {"q": "Pick out the suffixes for the words given in the brackets to make sensible sentences :<br>The song recital by Zaheer was really (wonder) ………….", "opts": ["ance", "ful", "ed", "ness"], "correct": 1},
+  {"section": "Homophones", "q": "Choose the word that sounds similar to the word ‘aloud’.", "opts": ["load", "allowed", "allot", "allow"], "correct": 1},
+  {"q": "Choose the words that sound similar to the given words :<br>stairs", "opts": ["start", "stress", "steers", "stares"], "correct": 3},
+  {"q": "Choose the words that sound similar to the given words :<br>course", "opts": ["scarce", "chorus", "coarse", "core"], "correct": 2},
+  {"q": "Choose the words that sound similar to the given words :<br>made", "opts": ["mead", "mode", "mad", "maid"], "correct": 3},
+  {"q": "Choose the words that sound similar to the given words :<br>bury", "opts": ["burly", "berry", "burn", "byre"], "correct": 1},
+  {"q": "Choose the words that sound similar to the given words :<br>weight", "opts": ["white", "wheat", "wait", "wet"], "correct": 2},
+  {"q": "Choose the words that sound similar to the given words :<br>cheap", "opts": ["cheep", "chafe", "cheer", "chap"], "correct": 0},
+  {"q": "Choose the correct pair of homophones in each set :", "opts": ["tain – taunt", "vain – vane", "hell – hale", "assent – scant"], "correct": 1},
+  {"q": "Choose the correct pair of homophones in each set :", "opts": ["steers – stayer", "fire – freer", "collar – colour", "rued – rude"], "correct": 3},
+  {"q": "Choose the correct pair of homophones :", "opts": ["rich – reach", "tail – tell", "serial – cereal", "won – fun"], "correct": 2},
+  {"q": "Fill in the blanks with the correct words :<br>Do you know the ………… answer?", "opts": ["write", "right", "rite", "wright"], "correct": 1},
+  {"q": "Fill in the blanks with the correct words :<br>She ………… out all the candles on the cake.", "opts": ["blue", "below", "blew", "billow"], "correct": 2},
+  {"q": "Fill in the blanks with the correct words :<br>Can you be back in an …………?", "opts": ["hour", "our", "hover", "ear"], "correct": 0},
+  {"q": "Fill in the blanks with the correct words :<br>I heard the ………… about the princess and the pea.", "opts": ["tail", "tall", "tale", "toll"], "correct": 2},
+  {"q": "Fill in the blanks with the correct words :<br>The little girl ate ………… sweets during the party.", "opts": ["ate", "eat", "at", "eight"], "correct": 3},
+  {"q": "Fill in the blanks with the correct words :<br>The queen ………… lazily from her bed.", "opts": ["rows", "rose", "roar", "ruse"], "correct": 1},
+  {"q": "Fill in the blanks with the correct words :<br>She went to the mall to ………… her friend.", "opts": ["meet", "meat", "mitt", "met"], "correct": 0},
+  {"q": "Fill in the blanks with the correct words :<br>The king’s ………… was made of gold.", "opts": ["thrown", "thorn", "torn", "throne"], "correct": 3},
+  {"q": "Fill in the blanks with the correct words :<br>Your wound will ………… soon.", "opts": ["heel", "heal", "hill", "hell"], "correct": 1},
+  {"q": "Fill in the blanks with the correct words :<br>It is not easy to ………… weight.", "opts": ["lose", "loose", "laws", "loss"], "correct": 0},
+  {"section": "Synonyms", "q": "Find the words similar in meaning (synonyms) to the given words :<br>indolent", "opts": ["rude", "tired", "poor", "lazy"], "correct": 3},
+  {"q": "Find the words similar in meaning (synonyms) to the given words :<br>protect", "opts": ["to produce", "to guard", "to the part", "to cut"], "correct": 1},
+  {"q": "Find the words similar in meaning (synonyms) to the given words :<br>prank", "opts": ["fool", "trick", "playful", "game"], "correct": 1},
+  {"q": "Find the words similar in meaning (synonyms) to the given words :<br>sentence", "opts": ["command", "words", "phrase", "punishment"], "correct": 3},
+  {"q": "Find the words similar in meaning (synonyms) to the given words :<br>intimate", "opts": ["ultimate", "fine", "close", "far"], "correct": 2},
+  {"q": "Find the words similar in meaning (synonyms) to the given words :<br>appeal", "opts": ["exclaim", "state", "demand", "request"], "correct": 3},
+  {"q": "Find the words similar in meaning (synonyms) to the given words :<br>procure", "opts": ["heal", "acquire", "promise", "cure"], "correct": 1},
+  {"q": "Find the words similar in meaning (synonyms) to the given words :<br>keen", "opts": ["interest", "fast", "sharp", "understand"], "correct": 2},
+  {"q": "Find the words similar in meaning (synonyms) to the given words :<br>paternal", "opts": ["brotherly", "strict", "dominating", "fatherly"], "correct": 3},
+  {"q": "Find the words similar in meaning (synonyms) to the given words :<br>abandon", "opts": ["leave", "repair", "give", "deceive"], "correct": 0},
+  {"q": "Find the words similar in meaning (synonyms) to the given words :<br>error", "opts": ["correction", "incorrect", "wonder", "mistake"], "correct": 3},
+  {"q": "Find the words similar in meaning (synonyms) to the given words :<br>stubborn", "opts": ["thick", "strong", "obstinate", "rude"], "correct": 2},
+  {"q": "Find the words similar in meaning (synonyms) to the given words :<br>sparse", "opts": ["extra", "fight", "scanty", "separate"], "correct": 2},
+  {"q": "Find the words similar in meaning (synonyms) to the given words :<br>till", "opts": ["plough", "still", "even", "farmer"], "correct": 0},
+  {"q": "Find the words similar in meaning (synonyms) to the given words :<br>mob", "opts": ["movement", "stop", "wipe", "crowd"], "correct": 3},
+  {"q": "Find the words similar in meaning (synonyms) to the given words :<br>industrious", "opts": ["factory", "careless", "hardworking", "lazy"], "correct": 2},
+  {"q": "Find the words similar in meaning (synonyms) to the given words :<br>humid", "opts": ["cold and wet", "hot and dry", "warm and wet", "cold and dry"], "correct": 2},
+  {"q": "Find the words similar in meaning (synonyms) to the given words :<br>ability", "opts": ["curt", "capacity", "criticise", "courage"], "correct": 1},
+  {"q": "Find the words similar in meaning (synonyms) to the given words :<br>incredible", "opts": ["excited", "enormous", "unbelievable", "illegal"], "correct": 2},
+  {"q": "Find the words which are not similar in meaning to the given words :<br>shy", "opts": ["timid", "reserved", "modest", "alone"], "correct": 3},
+  {"q": "Find the words which are not similar in meaning to the given words :<br>rude", "opts": ["curt", "impolite", "angry", "mannerless"], "correct": 2},
+  {"q": "Find the words which are not similar in meaning to the given words :<br>famous", "opts": ["common", "well-known", "noted", "distinguished"], "correct": 0},
+  {"q": "Find the words which are not similar in meaning to the given words :<br>harm", "opts": ["damage", "ruin", "injure", "misbelief"], "correct": 3},
+  {"q": "Find the words which are not similar in meaning to the given words :<br>sad", "opts": ["gloomy", "absurd", "unhappy", "dejected"], "correct": 1},
+  {"q": "Find the words which are not similar in meaning to the given words :<br>neat", "opts": ["orderly", "straight", "tidy", "spick and span"], "correct": 1},
+  {"q": "Find the words which are not similar in meaning to the given words :<br>filthy", "opts": ["dirty", "grimy", "first", "smelly"], "correct": 2},
+  {"q": "Find the words which are not similar in meaning to the given words :<br>sleep", "opts": ["rise", "doze", "drowse", "slumber"], "correct": 0},
+  {"q": "Find the words which are not similar in meaning to the given words :<br>smooth", "opts": ["level", "even", "plane", "rough"], "correct": 3},
+  {"q": "Pick out the words that are the synonyms of the underlined words :<br>Louise chose a <u>costly</u> gift for her friend.", "opts": ["cheap", "heavy", "expensive", "beautiful"], "correct": 2},
+  {"q": "Pick out the words that are the synonyms of the underlined words :<br>The new owner of the flat was very <u>wealthy</u>.", "opts": ["affluent", "effluent", "weary", "righteous"], "correct": 0},
+  {"q": "Pick out the words that are the synonyms of the underlined words :<br>The hippopotamus we saw was <u>gigantic</u>.", "opts": ["ugly", "huge", "devilish", "crooked"], "correct": 1},
+  {"section": "Antonyms (Opposites)", "q": "Select the correct pairs of antonym :", "opts": ["deep × shallow", "strength × firmness", "friendly × familiar", "day × month"], "correct": 0},
+  {"q": "Select the word that is the antonym (opposite) of the given word :<br>famous", "opts": ["rich", "unknown", "timid", "extravagant"], "correct": 1},
+  {"q": "Select the word that is the antonym (opposite) of the given word :<br>bankrupt", "opts": ["cashier", "prompt", "abrupt", "solvent"], "correct": 3},
+  {"q": "Select the word that is the antonym (opposite) of the given word :<br>admire", "opts": ["tease", "condemn", "adore", "punish"], "correct": 1},
+  {"q": "Select the word that is the antonym (opposite) of the given word :<br>ancient", "opts": ["old", "marvellous", "newly", "modern"], "correct": 3},
+  {"q": "Select the word that is the antonym (opposite) of the given word :<br>optimist", "opts": ["hopeful", "pessimist", "optician", "pragmatic"], "correct": 1},
+  {"q": "Select the word that is the antonym (opposite) of the given word :<br>wrath", "opts": ["sweet", "anger", "calmness", "war"], "correct": 2},
+  {"q": "Select the word that is the antonym (opposite) of the given word :<br>permanent", "opts": ["temporary", "everlasting", "permissible", "secondary"], "correct": 0},
+  {"q": "Select the word that is the antonym (opposite) of the given word :<br>lunacy", "opts": ["headless", "moon", "anger", "sanity"], "correct": 3},
+  {"q": "Select the word that is the antonym (opposite) of the given word :<br>barren", "opts": ["desert", "land", "fertile", "oasis"], "correct": 2},
+  {"q": "Select the correct pairs of antonyms :", "opts": ["bold × timid", "virtue × hope", "common × cheap", "wax × bee"], "correct": 0},
+  {"q": "Select the correct pairs of antonyms :", "opts": ["lucky × nice", "sleep × sleepy", "faithful × loyal", "specific × general"], "correct": 3},
+  {"q": "Select the correct pairs of antonyms :", "opts": ["selfless × yourself", "success × procession", "swell × dwell", "active × passive"], "correct": 3},
+  {"q": "Select the correct pairs of antonyms :", "opts": ["jealous × crazy", "curious × uninterested", "dangerous × bold", "fabulous × excellent"], "correct": 1},
+  {"q": "Select the correct pairs of antonyms :", "opts": ["true × real", "valuable × cheap", "reason × answer", "heat × neat"], "correct": 1},
+  {"q": "Which prefixes will you use to form the antonyms of the given words?<br>expected", "opts": ["ir-", "il-", "un-", "in-"], "correct": 2},
+  {"q": "Which prefixes will you use to form the antonyms of the given words?<br>honour", "opts": ["un-", "mis-", "in-", "dis-"], "correct": 3},
+  {"q": "Which prefixes will you use to form the antonyms of the given words?<br>fortune", "opts": ["mis-", "un-", "dis-", "il-"], "correct": 0},
+  {"q": "Which prefixes will you use to form the antonyms of the given words?<br>suitable", "opts": ["un-", "in-", "dis-", "mis-"], "correct": 0},
+  {"q": "Which prefixes will you use to form the antonyms of the given words?<br>rational", "opts": ["in-", "dis-", "un-", "ir-"], "correct": 3},
+  {"q": "Which prefixes will you use to form the antonyms of the given words?<br>legible", "opts": ["dis-", "il-", "in-", "ir-"], "correct": 1},
+  {"q": "Fill in the blanks with the antonyms of the underlined words :<br>“The conditions are now <u>adverse</u>; I will complete the job when they are …………,” said the soldier.", "opts": ["adversity", "difficult", "favourable", "ease"], "correct": 2},
+  {"q": "Fill in the blanks with the antonyms of the underlined words :<br>He had been a <u>strong</u> man once, but his illness had made him ………….", "opts": ["stronger", "clever", "feeble", "unstrong"], "correct": 2},
+  {"q": "Fill in the blanks with the antonyms of the underlined words :<br>We should eat <u>fresh</u> food, as ………… food will affect our health.", "opts": ["strange", "stale", "unfresh", "unknown"], "correct": 1},
+  {"q": "Fill in the blanks with the antonyms of the underlined words :<br>These planes are for foreign flights, not ………… ones.", "opts": ["domestic", "long", "tourist", "straight"], "correct": 0}
+];
+
+/* =====================================================================
+   TEST CONFIG
+   ===================================================================== */
+const TIME_LIMIT_SECONDS = 7200;   /* 120 minutes */
+const MARKS_PER_QUESTION  = 2;
+
+let startDate = new Date();
+let startPerf = null;
+let timerInterval = null;
+let submitted = false;
+
+/* =====================================================================
+   RENDER QUESTIONS
+   ===================================================================== */
+const root = document.getElementById('quiz-root');
+document.getElementById('total-q-count').textContent = QUESTIONS.length;
+
+document.getElementById('total-marks').textContent = QUESTIONS.length * MARKS_PER_QUESTION;
+
+QUESTIONS.forEach((item, qi) => {
+  if(item.section){
+    const sec = document.createElement('div');
+    sec.className = 'section-divider';
+    const title = document.createElement('h2');
+    title.textContent = item.section;
+    sec.appendChild(title);
+    root.appendChild(sec);
+  }
+
+  const block = document.createElement('div');
+  block.className = 'question';
+  block.dataset.qi = qi;
+
+  const head = document.createElement('div');
+  head.className = 'q-head';
+  head.innerHTML = `<span class="q-num">Q${qi+1}.</span><span class="q-text">${item.q}</span>`;
+  block.appendChild(head);
+
+  const optsWrap = document.createElement('div');
+  optsWrap.className = 'options';
+  const letters = ['A','B','C','D'];
+  item.opts.forEach((opt, oi) => {
+    const label = document.createElement('label');
+    label.className = 'opt';
+    label.dataset.oi = oi;
+    label.innerHTML = `
+      <input type="radio" name="q${qi}" value="${oi}">
+      <span class="bubble">${letters[oi]}</span>
+      <span class="opt-text">${opt}</span>
+    `;
+    optsWrap.appendChild(label);
+  });
+  block.appendChild(optsWrap);
+
+  const note = document.createElement('div');
+  note.className = 'answer-note';
+  note.id = `note-${qi}`;
+  block.appendChild(note);
+
+  root.appendChild(block);
+});
+
+/* =====================================================================
+   PROGRESS TRACKING
+   ===================================================================== */
+function updateProgress(){
+  const total = QUESTIONS.length;
+  const answered = new Set();
+  document.querySelectorAll('input[type=radio]:checked').forEach(inp => answered.add(inp.name));
+  const count = answered.size;
+  document.getElementById('progress-bar-fill').style.width = (count/total*100) + '%';
+  document.getElementById('progress-label').textContent = `${count} / ${total} answered`;
+}
+root.addEventListener('change', updateProgress);
+updateProgress();
+
+/* =====================================================================
+   TIMER — starts immediately on page load
+   ===================================================================== */
+function formatClock(totalSeconds){
+  const s = Math.max(0, Math.round(totalSeconds));
+  const m = Math.floor(s/60);
+  const sec = s%60;
+  return `${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
+}
+
+function startTimer(){
+  startPerf = performance.now();
+  const clockEl = document.getElementById('timer-clock');
+  timerInterval = setInterval(() => {
+    const elapsed = (performance.now() - startPerf) / 1000;
+    const remaining = TIME_LIMIT_SECONDS - elapsed;
+    clockEl.textContent = formatClock(remaining);
+    if(remaining <= 300){ clockEl.classList.add('low'); }
+    if(remaining <= 0){
+      clearInterval(timerInterval);
+      clockEl.textContent = '00:00';
+      if(!submitted){ handleSubmit(true); }
+    }
+  }, 250);
+}
+startTimer();
+
+/* =====================================================================
+   SCORING (no persistence — nothing is saved anywhere)
+   ===================================================================== */
+function handleSubmit(autoSubmitted){
+  if(submitted) return;
+  submitted = true;
+  clearInterval(timerInterval);
+
+  const endDate = new Date();
+  const durationSeconds = Math.round((endDate - startDate)/1000);
+
+  let score = 0;
+  QUESTIONS.forEach((item, qi) => {
+    const selected = document.querySelector(`input[name="q${qi}"]:checked`);
+    const selIdx = selected ? parseInt(selected.value,10) : null;
+    const optLabels = document.querySelectorAll(`.question[data-qi="${qi}"] .opt`);
+    optLabels.forEach(label => {
+      label.querySelector('input').disabled = true;
+    });
+    optLabels[item.correct].classList.add('correct-answer');
+    if(selIdx !== null){
+      if(selIdx === item.correct){ score++; }
+      else{ optLabels[selIdx].classList.add('wrong-answer'); }
+    }
+    const note = document.getElementById(`note-${qi}`);
+    note.textContent = selIdx === item.correct
+      ? '✓ Correct'
+      : (selIdx === null ? '— Not answered' : '✗ Correct answer highlighted in green');
+    note.classList.add('show');
+  });
+
+  const total = QUESTIONS.length;
+  const pct = Math.round(score/total*100);
+  const marks = score * MARKS_PER_QUESTION;
+  const totalMarks = total * MARKS_PER_QUESTION;
+  document.getElementById('score-readout').innerHTML =
+    `Score: <b>${marks} / ${totalMarks}</b> marks &nbsp;·&nbsp; ${score} of ${total} correct (${pct}%)`;
+  document.getElementById('submit-btn').disabled = true;
+
+  const dateStr = startDate.toLocaleDateString();
+  const startTimeStr = startDate.toLocaleTimeString();
+  const endTimeStr = endDate.toLocaleTimeString();
+  const durMin = Math.floor(durationSeconds/60);
+  const durSec = durationSeconds%60;
+
+  const tsBox = document.getElementById('result-timestamps');
+  tsBox.innerHTML = `Date: <b>${dateStr}</b> &nbsp;·&nbsp; Start: <b>${startTimeStr}</b> &nbsp;·&nbsp; End: <b>${endTimeStr}</b> &nbsp;·&nbsp; Duration: <b>${durMin}m ${durSec}s</b>`;
+  tsBox.classList.add('show');
+
+  const banner = document.getElementById('result-banner');
+  banner.textContent = autoSubmitted
+    ? `Time's up — test auto-submitted. ${marks} out of ${totalMarks} marks. Scroll up to review the green/red highlights.`
+    : (pct >= 60
+        ? `Nice work — ${marks} out of ${totalMarks} marks. Scroll up to review any marked in red.`
+        : `${marks} out of ${totalMarks} marks. Scroll through to review the green highlights — worth another pass.`);
+  banner.classList.add('show');
+  banner.scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+document.getElementById('submit-btn').addEventListener('click', () => handleSubmit(false));
+</script>
+</body>
+</html>

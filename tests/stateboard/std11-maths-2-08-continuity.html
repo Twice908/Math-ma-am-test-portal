@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  if (localStorage.getItem('mm_auth') !== '1') {
+    window.location.replace('../../login.html');
+  }
+</script>
+<title>Std XI Mathematics and Statistics | Continuity</title>
+<link rel="stylesheet" href="../../assets/css/theme.css">
+<link rel="stylesheet" href="../../assets/css/test.css">
+<link rel="stylesheet" href="../../assets/css/board-paper.css">
+</head>
+<body>
+<div class="sheet board-paper">
+  <header class="title-block">
+    <a class="back-link" href="../../index.html">← Back to Home</a>
+    <p class="eyebrow">Maharashtra State Board · Std XI Mathematics and Statistics</p>
+    <h1 id="paper-title" tabindex="-1">Continuity</h1>
+    <p class="subtitle">Part 2 · Chapter 8</p>
+    <div class="meta-row">
+      <span>Time allowed <b>60 minutes</b></span>
+      <span>Maximum marks <b>25</b></span>
+    </div>
+  </header>
+  <div class="instructions">
+    <p>Answer on a separate sheet. Attempt all questions. Show your working where relevant.</p>
+    <p class="paper-review-instructions">Select <b>Submit Test</b> when you finish. The marking scheme opens after you submit and at least 40 minutes have passed since you opened the test.</p>
+    <button id="print-paper" type="button">Print Question Paper</button>
+  </div>
+  <main>
+    <section class="paper-scheme" id="paper-marking-scheme" aria-labelledby="paper-scheme-title" hidden>
+      <h2 id="paper-scheme-title" tabindex="-1">Marking Scheme</h2>
+      <div id="paper-scheme-content"></div>
+      <button type="button" id="restart-paper">Start New Attempt</button>
+    </section>
+    <div class="section-divider"><h2>Section A · Objective and very short answers [3 marks]</h2></div>
+    <article class="question">
+      <div class="q-head">
+        <span class="q-num">1.</span>
+        <div class="q-text">What must equal f(a) for continuity at a?</div>
+        <span class="paper-marks">[1]</span>
+      </div>
+      <ol class="paper-options" type="A">
+        <li>The derivative at a in all cases</li>
+        <li>The limit of f(x) as x→a</li>
+        <li>The maximum of f</li>
+        <li>The y-intercept</li>
+      </ol>
+    </article>
+    <article class="question">
+      <div class="q-head">
+        <span class="q-num">2.</span>
+        <div class="q-text">Which function is continuous on all real numbers?</div>
+        <span class="paper-marks">[1]</span>
+      </div>
+      <ol class="paper-options" type="A">
+        <li>√x</li>
+        <li>1/x</li>
+        <li>1/(x−1)</li>
+        <li>x²−2x+3</li>
+      </ol>
+    </article>
+    <article class="question">
+      <div class="q-head">
+        <span class="q-num">3.</span>
+        <div class="q-text">What are the real points at which every polynomial is continuous?</div>
+        <span class="paper-marks">[1]</span>
+      </div>
+    </article>
+    <div class="section-divider"><h2>Section B · Short answers [12 marks]</h2></div>
+    <article class="question">
+      <div class="q-head">
+        <span class="q-num">4.</span>
+        <div class="q-text">For f(x)=x+2 for x&lt;1 and f(x)=k for x≥1, find k for continuity at 1.</div>
+        <span class="paper-marks">[2]</span>
+      </div>
+    </article>
+    <article class="question">
+      <div class="q-head">
+        <span class="q-num">5.</span>
+        <div class="q-text">Define f(2) so that f(x)=(x²−4)/(x−2) for x≠2 extends continuously to 2.</div>
+        <span class="paper-marks">[2]</span>
+      </div>
+    </article>
+    <article class="question">
+      <div class="q-head">
+        <span class="q-num">6.</span>
+        <div class="q-text">Check continuity of f(x)=absolute value of x at x=0 using one-sided limits.</div>
+        <span class="paper-marks">[2]</span>
+      </div>
+    </article>
+    <article class="question">
+      <div class="q-head">
+        <span class="q-num">7.</span>
+        <div class="q-text">Find all points of discontinuity of f(x)=(x+1)/(x²−1) on the real line and identify which one can be removed by assigning a value.</div>
+        <span class="paper-marks">[2]</span>
+      </div>
+    </article>
+    <article class="question">
+      <div class="q-head">
+        <span class="q-num">8.</span>
+        <div class="q-text">At x=2, a function has a finite two-sided limit 7 but f(2)=5. Is it continuous, and what value would make it continuous?</div>
+        <span class="paper-marks">[2]</span>
+      </div>
+    </article>
+    <article class="question">
+      <div class="q-head">
+        <span class="q-num">9.</span>
+        <div class="q-text">State the largest intervals of continuity for 1/(x−3), and explain the exceptional point.</div>
+        <span class="paper-marks">[2]</span>
+      </div>
+    </article>
+    <div class="section-divider"><h2>Section C · Explanation and application [6 marks]</h2></div>
+    <article class="question">
+      <div class="q-head">
+        <span class="q-num">10.</span>
+        <div class="q-text">For f(x)=2x+k when x&lt;2 and f(x)=x² initially defined for x≥2, find the left limit, the value at 2, and k making it continuous.</div>
+        <span class="paper-marks">[3]</span>
+      </div>
+    </article>
+    <article class="question">
+      <div class="q-head">
+        <span class="q-num">11.</span>
+        <div class="q-text">A function is sin x/x for x≠0 and 0 at x=0. Decide whether it is continuous at 0, and how to redefine it if needed.</div>
+        <span class="paper-marks">[3]</span>
+      </div>
+    </article>
+    <div class="section-divider"><h2>Section D · Extended response [4 marks]</h2></div>
+    <article class="question">
+      <div class="q-head">
+        <span class="q-num">12.</span>
+        <div class="q-text">Let f(x)=x+1 for x&lt;1, f(1)=a, and f(x)=bx−1 for x&gt;1. Find both one-sided limits at 1 and the values of a and b needed for continuity.</div>
+        <span class="paper-marks">[4]</span>
+      </div>
+    </article>
+  </main>
+  <footer class="action-bar">
+    <div id="score-readout">
+      <span id="paper-status" role="status">Earliest review in</span>
+      <b id="paper-countdown" data-review-minutes="40">40:00</b>
+    </div>
+    <button type="button" id="submit-btn" disabled>Submit Test</button>
+  </footer>
+  <template id="paper-scheme-template">
+    <ol>
+      <li>B. The limit of f(x) as x→a. Continuity requires the limit to exist and equal the defined value.</li>
+      <li>D. x²−2x+3. Polynomials are continuous everywhere on ℝ.</li>
+      <li>All real numbers [1].</li>
+      <li>The left limit is 3 [1]. The right limit and value are k, so k=3 [1].</li>
+      <li>Simplify to x+2 away from 2 [1]. Set f(2)=4 [1].</li>
+      <li>Both one-sided limits equal 0 [1], and f(0)=0, so f is continuous there [1].</li>
+      <li>Denominator vanishes at ±1, and these are the only discontinuities [1]. At −1 the expression simplifies to 1/(x−1) with finite limit −1/2, so only −1 is removable [1].</li>
+      <li>Not continuous [1]. Set f(2)=7 [1].</li>
+      <li>(−∞,3) and (3,∞) [1]. At x=3 the denominator is zero and the function is not defined [1].</li>
+      <li>Left limit 4+k [1]. f(2)=4 [1]. Equate, giving k=0 [1].</li>
+      <li>Limit is 1 [1]. It is not continuous since f(0)=0 [1]. Redefining f(0)=1 makes it continuous [1].</li>
+      <li>Left limit 2 [1]. Right limit b−1 [1]. b=3 makes them equal [1]. a=2 matches the common limit [1].</li>
+    </ol>
+  </template>
+</div>
+<script src="../../assets/js/board-paper.js" defer></script>
+</body>
+</html>
